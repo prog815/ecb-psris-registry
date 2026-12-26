@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Платёжные организации ЕС (PSRIs) — справочник ЕЦБ</title>
+<meta name="description" content="Справочник платёжных организаций ЕС (ECB Payment Statistics Relevant Institutions — PSRIs) по официальному реестру ЕЦБ. Поиск по ID / RIAD-коду, LEI, названию, городу, адресу и описанию услуг PSP. Страна, тип PSP, режим авторизации, малый PSP, derogation, оператор платёжной системы и наличие LEI выбираются фильтрами. Данные обновляются раз в полгода.">
+<link rel="canonical" href="https://prog815.github.io/ecb-psris-registry/">
+<meta property="og:title" content="Платёжные организации ЕС (PSRIs) — справочник ЕЦБ">
+<meta property="og:description" content="Проверка организации в списке платёжных институтов ЕЦБ. Поиск по ID / RIAD-коду, LEI, названию, городу, адресу и услугам PSP. Тип PSP, режим авторизации, derogation, малый PSP и оператор ПС — через фильтры.">
+<meta property="og:url" content="https://prog815.github.io/ecb-psris-registry/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://prog815.github.io/banner.svg?v=1.0.1">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Платёжные организации ЕС (PSRIs) — справочник ЕЦБ">
+<meta name="twitter:description" content="Список PSRIs ЕЦБ: ID / RIAD-код, LEI, наименование, адрес, тип PSP, режим авторизации, derogation, малый PSP и оператор платёжной системы.">
+<link rel="icon" type="image/svg+xml" href="https://prog815.github.io/favicon.svg?v=1.0.0">
+<meta name="theme-color" content="#ecfeff">
+<meta name="theme-color" content="#042f2e" media="(prefers-color-scheme: dark)">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Список платёжных организаций ЕЦБ (Payment Statistics Relevant Institutions — PSRIs)",
+  "description": "Интерактивный справочник платёжных организаций ЕС по официальному реестру Европейского центрального банка. Поиск по ID / RIAD-коду, LEI, наименованию, городу, адресу и описанию услуг PSP. Страна резидентства, тип PSP, режим авторизации PSD2, признак малого PSP, derogation, оператор платёжной системы и наличие LEI выбираются фильтрами и не участвуют в текстовом поиске как категории. Справочник носит справочный характер и не заменяет официальные надзорные или лицензионные реестры.",
+  "url": "https://prog815.github.io/ecb-psris-registry/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Экосистема «Классик»",
+    "url": "https://prog815.github.io/"
+  },
+  "author": {
+    "@type": "Person",
+    "sameAs": [
+      "https://m.vk.ru/alekseyenin",
+      "https://t.me/AlekseyEnin",
+      "https://max.ru/channel_prog815",
+      "https://www.linkedin.com/in/eavprog/",
+      "https://x.com/EninAleksey"
+    ]
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://prog815.github.io/data/ecb_psris/ecb_psris.json.gz"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://prog815.github.io/data/ecb_psris/ecb_psris_meta.json.gz"
+    }
+  ]
+}
+</script>
+
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  ym(105817342, "init", {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true
+  });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105817342" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SM54ENZHYS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SM54ENZHYS');
+</script>
+
+<script src="https://prog815.github.io/share.js?v=1.0.3" defer></script>
+
+<style>
+  :root{
+    --bg:#ecfeff; --panel:#ffffff; --ink:#042f2e; --muted:#4b5563;
+    --line:#99f6e4; --brand:#0d9488; --brand-d:#0f766e; --accent:#ccfbf1;
+    --mark:#fde68a; --shadow:0 1px 2px rgba(13,148,136,.06),0 8px 24px rgba(13,148,136,.08);
+    --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+    --ok:#166534; --ok-bg:#dcfce7; --ok-bd:#bbf7d0;
+    --bad:#991b1b; --bad-bg:#fee2e2; --bad-bd:#fecaca;
+    --warn:#78350f; --warn-bg:#fef3c7; --warn-bd:#fcd34d;
+    --gray:#57534e; --gray-bg:#f5f5f4; --gray-bd:#d6d3d1;
+
+    --ci:#0d9488; --ci-bg:#ccfbf1; --ci-bd:#5eead4;
+    --pi:#b45309; --pi-bg:#fff7ed; --pi-bd:#fdba74;
+    --emi:#7c3aed; --emi-bg:#ede9fe; --emi-bd:#c4b5fd;
+    --cb:#1d4ed8; --cb-bg:#dbeafe; --cb-bd:#93c5fd;
+    --other:#57534e; --other-bg:#f5f5f4; --other-bd:#d6d3d1;
+    --none:#9f1239; --none-bg:#ffe4e6; --none-bd:#fecdd3;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#042f2e; --panel:#0f172a; --ink:#ecfeff; --muted:#99f6e4;
+      --line:#134e4a; --brand:#2dd4bf; --brand-d:#5eead4; --accent:rgba(45,212,191,.16);
+      --mark:#78350f;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.4);
+
+      --ok:#86efac; --ok-bg:rgba(22,101,52,.3); --ok-bd:rgba(22,101,52,.5);
+      --bad:#fca5a5; --bad-bg:rgba(153,27,27,.3); --bad-bd:rgba(153,27,27,.5);
+      --warn:#fcd34d; --warn-bg:rgba(120,53,15,.45); --warn-bd:rgba(252,211,77,.45);
+      --gray:#d6d3d1; --gray-bg:rgba(87,83,78,.28); --gray-bd:rgba(168,162,158,.28);
+
+      --ci:#2dd4bf; --ci-bg:rgba(13,148,136,.25); --ci-bd:rgba(45,212,191,.45);
+      --pi:#fbbf24; --pi-bg:rgba(180,83,9,.28); --pi-bd:rgba(251,191,36,.45);
+      --emi:#c4b5fd; --emi-bg:rgba(124,58,237,.25); --emi-bd:rgba(196,181,253,.45);
+      --cb:#93c5fd; --cb-bg:rgba(29,78,216,.25); --cb-bd:rgba(147,197,253,.45);
+      --other:#d6d3d1; --other-bg:rgba(87,83,78,.28); --other-bd:rgba(168,162,158,.28);
+      --none:#fda4af; --none-bg:rgba(159,18,57,.28); --none-bd:rgba(253,164,175,.45);
+    }
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px}
+
+  .klassik-banner{display:block;max-width:1200px;margin:0 auto;padding:8px 16px;text-decoration:none;opacity:.9}
+  .klassik-banner:hover{opacity:1}
+  .klassik-banner img{display:block;width:100%;height:auto}
+
+  header.hero{padding:16px 0 6px; position:relative}
+  .hero-top{display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px 12px}
+  h1{font-size:23px;margin:0 0 4px;letter-spacing:-.02em;line-height:1.25; flex:1 1 auto; min-width:0}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+  .scenario{
+    display:inline-block; margin-top:8px; font-size:12px; font-weight:600;
+    color:var(--ci); background:var(--ci-bg);
+    border:1px solid var(--ci-bd); border-radius:99px; padding:4px 12px;
+  }
+
+  .bookmark-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font:inherit; font-size:13px; font-weight:500;
+    color:var(--brand); background:var(--accent);
+    border:1px solid var(--ci-bd); border-radius:99px;
+    padding:6px 12px; cursor:pointer;
+    transition:all .2s; white-space:nowrap; flex-shrink:0;
+  }
+  .bookmark-btn:hover{background:var(--ci-bg); border-color:var(--brand); transform:translateY(-1px)}
+  .bookmark-btn svg{width:14px; height:14px; fill:currentColor}
+
+  .search-container{padding:12px 0 8px;}
+  .searchbar{display:flex; gap:8px; align-items:stretch; flex-wrap:wrap;}
+  .searchbar input[type=text]{
+    flex:1; min-width:220px; font-size:16px; padding:12px 16px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--panel); color:var(--ink); outline:none;
+    transition:border-color .2s;
+  }
+  .searchbar input[type=text]:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--accent)}
+  .search-hint{
+    font-size:12px; color:var(--muted); margin:6px 2px 0;
+    line-height:1.5;
+  }
+  .search-hint b{color:var(--ink)}
+
+  .filters{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; margin:12px 0 2px;}
+  .filter-item{display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .filter-name{
+    font-size:11px; color:var(--muted); text-transform:uppercase;
+    letter-spacing:.04em; font-weight:600; white-space:nowrap;
+  }
+  .filters select{
+    font:inherit; font-size:13px; padding:8px 10px;
+    border:1px solid var(--line); border-radius:10px;
+    background:var(--panel); color:var(--ink); outline:none;
+    transition:border-color .2s;
+    max-width:100%; min-width:160px;
+  }
+  .filters select:focus{border-color:var(--brand)}
+  .filters select:disabled{opacity:.55; cursor:not-allowed}
+
+  .meta-line{
+    display:flex; justify-content:space-between; align-items:center;
+    margin:10px 2px 8px; font-size:13px; color:var(--muted); gap:8px; flex-wrap:wrap;
+  }
+  .meta-line .count b{color:var(--ink)}
+  .meta-line .bypass-note{
+    font-size:12px; color:var(--brand-d); background:var(--accent);
+    border:1px solid var(--ci-bd); border-radius:99px; padding:3px 8px;
+  }
+  .meta-line .filter-reset{
+    margin-left:auto;
+    font:inherit; font-size:12px; color:var(--muted);
+    background:transparent; border:1px solid transparent;
+    border-radius:8px; padding:6px 8px; cursor:pointer;
+    white-space:nowrap;
+  }
+  .meta-line .filter-reset:hover{background:var(--accent); color:var(--brand-d); border-color:var(--accent)}
+
+  #status{
+    padding:48px 4px;
+    text-align:center;
+    color:var(--muted);
+    animation:fade-in .25s ease-out;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #status .spinner{
+    width:46px; height:46px; border-radius:50%;
+    border:3px solid var(--line);
+    border-top-color:var(--brand);
+    margin:0 auto 16px;
+    animation:spin .85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #status .loading-text{
+    font-size:15px; font-weight:500; color:var(--ink);
+    margin-bottom:6px;
+  }
+  #status .loading-text .dots span{
+    display:inline-block; opacity:0;
+    animation:dot-pulse 1.4s infinite;
+  }
+  #status .loading-text .dots span:nth-child(2){ animation-delay:.2s; }
+  #status .loading-text .dots span:nth-child(3){ animation-delay:.4s; }
+  @keyframes dot-pulse {
+    0%, 60%, 100% { opacity: 0; }
+    30% { opacity: 1; }
+  }
+  #status .substatus{
+    font-size:12px; color:var(--muted);
+    margin-top:4px;
+  }
+  #status .err{color:#e11d48; font-weight:500;}
+
+  #results{display:flex; flex-direction:column; gap:12px; padding-bottom:8px}
+
+  .card{
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    border-left:3px solid var(--ci);
+    border-radius:var(--radius); padding:16px;
+    box-shadow:var(--shadow); position:relative;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .card:hover{border-color:var(--brand); box-shadow:0 2px 4px rgba(13,148,136,.08), 0 12px 32px rgba(13,148,136,.12)}
+  .card.highlight{border-color:var(--brand); box-shadow:0 0 0 2px var(--accent), var(--shadow); border-left-color:var(--brand)}
+
+  .card.psp-ci{border-left-color:var(--ci)}
+  .card.psp-pi{border-left-color:var(--pi)}
+  .card.psp-emi{border-left-color:var(--emi)}
+  .card.psp-cb{border-left-color:var(--cb)}
+  .card.psp-other{border-left-color:var(--other)}
+  .card.psp-none{border-left-color:var(--none)}
+
+  .row1{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+
+  .id-badge,
+  .lei-badge,
+  .country-badge,
+  .psp-badge,
+  .type-badge,
+  .flag-badge{
+    font-size:11px; font-weight:600; letter-spacing:.02em;
+    border-radius:6px; padding:2px 8px;
+    word-break:break-all;
+  }
+
+  .id-badge{
+    font-family:var(--mono);
+    background:var(--ci-bg); color:var(--ci);
+    border:1px solid var(--ci-bd); cursor:pointer;
+  }
+  .id-badge:hover{border-color:var(--brand); background:var(--accent); color:var(--brand-d)}
+
+  .lei-badge{
+    font-family:var(--mono);
+    background:var(--gray-bg); color:var(--gray);
+    border:1px solid var(--gray-bd); cursor:pointer;
+  }
+  .lei-badge:hover{border-color:var(--brand); background:var(--accent); color:var(--brand-d)}
+
+  .country-badge{
+    background:var(--gray-bg); color:var(--gray);
+    border:1px solid var(--gray-bd);
+  }
+
+  .type-badge{
+    text-transform:uppercase; letter-spacing:.04em;
+    background:var(--gray-bg); color:var(--gray);
+    border:1px solid var(--gray-bd);
+  }
+
+  .psp-badge.ci{background:var(--ci-bg); color:var(--ci); border:1px solid var(--ci-bd)}
+  .psp-badge.pi{background:var(--pi-bg); color:var(--pi); border:1px solid var(--pi-bd)}
+  .psp-badge.emi{background:var(--emi-bg); color:var(--emi); border:1px solid var(--emi-bd)}
+  .psp-badge.cb{background:var(--cb-bg); color:var(--cb); border:1px solid var(--cb-bd)}
+  .psp-badge.other{background:var(--other-bg); color:var(--other); border:1px solid var(--other-bd)}
+  .psp-badge.none{background:var(--none-bg); color:var(--none); border:1px solid var(--none-bd)}
+
+  .flag-badge.on{background:var(--ok-bg); color:var(--ok); border:1px solid var(--ok-bd)}
+  .flag-badge.off{background:var(--gray-bg); color:var(--gray); border:1px solid var(--gray-bd)}
+  .flag-badge.unknown{background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn-bd)}
+
+  .name{
+    font-size:17px; font-weight:700; line-height:1.35; margin-bottom:4px; color:var(--ink);
+    word-break:break-word;
+  }
+
+  .services-block{
+    background:var(--accent); border:1px solid var(--ci-bd); border-left:3px solid var(--brand);
+    border-radius:10px; padding:12px 14px; margin-bottom:12px;
+    font-size:13px; line-height:1.5; color:var(--ink);
+  }
+  .services-block .services-title{
+    font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--brand-d); display:block; margin-bottom:6px;
+  }
+
+  .details-grid{
+    display:grid; grid-template-columns:1fr; gap:6px; font-size:13px; margin-bottom:12px;
+  }
+  @media(min-width:640px){
+    .details-grid{grid-template-columns:1fr 1fr}
+  }
+  .details-grid .full{grid-column:1 / -1}
+  .details-grid .lbl{color:var(--muted)}
+  .details-grid .val{font-weight:500; word-break:break-word}
+  .details-grid .copyable{
+    cursor:pointer; padding:1px 4px; border-radius:4px;
+    transition:background .15s;
+  }
+  .details-grid .copyable:hover{background:var(--accent)}
+
+  mark{background:var(--mark); color:inherit; border-radius:2px; padding:0 1px}
+
+  .actions{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    padding-top:12px; border-top:1px dashed var(--line);
+  }
+  .action-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:500; color:var(--muted);
+    background:transparent; border:1px solid transparent;
+    border-radius:6px; padding:4px 8px; cursor:pointer;
+    transition:all .2s; font-family:inherit;
+  }
+  .action-btn:hover{background:var(--accent); color:var(--brand-d); border-color:var(--accent)}
+  .action-btn[aria-disabled="true"]{opacity:.55; cursor:not-allowed}
+
+  .share-slot{display:inline-flex}
+  .share-slot klassik-share,
+  .share-slot > klassik-share{display:inline-flex; align-items:center}
+
+  .noresult{
+    padding:32px 4px; text-align:center; color:var(--muted); line-height:1.6;
+  }
+
+  .more{
+    display:block; width:100%; margin:16px 0; padding:14px;
+    font-size:14px; font-weight:600; border:1px solid var(--line);
+    border-radius:var(--radius); background:var(--panel);
+    color:var(--brand); cursor:pointer;
+  }
+  .more:hover{border-color:var(--brand); background:var(--accent)}
+  .more[hidden]{display:none!important}
+
+  footer{margin:40px 0; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+  footer .stats{margin:0 0 4px; font-weight:500; color:var(--ink)}
+  footer .date-line{margin:0 0 16px; font-size:12px}
+  footer .links{display:flex; flex-direction:column; gap:12px}
+  footer .row-label{font-size:12px; color:var(--muted); margin-bottom:2px}
+  footer a{color:var(--brand)}
+
+  footer .disc{
+    font-size:12px; margin-top:16px; line-height:1.6;
+    background:var(--ci-bg); border:1px solid var(--ci-bd);
+    border-radius:10px; padding:14px 16px; color:var(--ink);
+  }
+  footer .disc b{color:var(--brand-d)}
+  footer .disc p{margin:0 0 10px}
+  footer .disc p:last-child{margin-bottom:0}
+
+  .fab{
+    position:fixed; right:20px; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line); background:var(--panel); color:var(--brand-d);
+    font-size:20px; cursor:pointer; box-shadow:var(--shadow);
+    display:none; align-items:center; justify-content:center; z-index:40;
+  }
+  .fab.up{bottom:80px} .fab.down{bottom:24px} .fab.show{display:flex}
+  .fab:hover{background:var(--accent); border-color:var(--brand)}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:99px;
+    font-size:13px; font-weight:500; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60;
+    max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  .noscript-msg{
+    background:#fff3cd; color:#856404; padding:15px; border-radius:8px;
+    margin:20px 0; border:1px solid #ffeeba;
+  }
+</style>
+</head>
+<body>
+
+<a class="klassik-banner" href="https://prog815.github.io/" title="На главную — все справочники">
+  <img src="https://prog815.github.io/banner.svg?v=1.0.1" alt="Экосистема «Классик» — все справочники">
+</a>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <h1>Платёжные организации ЕС</h1>
+      <button type="button" class="bookmark-btn" id="bookmark-btn" title="Добавить страницу в закладки браузера" aria-label="Добавить в закладки">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v18l8-5 8 5V4a2 2 0 0 0-2-2H6zm0 2h12v14.5l-6-3.75L6 18.5V4z"/></svg>
+        <span>В закладки</span>
+      </button>
+    </div>
+    <p class="sub">Справочник по списку платёжных организаций ЕЦБ (Payment Statistics Relevant Institutions — PSRIs). Поиск по ID / RIAD-коду, LEI, названию, городу, адресу и описанию услуг PSP. Страна, тип PSP, режим авторизации, малый PSP, derogation, оператор платёжной системы и наличие LEI выбираются фильтрами.</p>
+    <span class="scenario">🏛 PSRIs — данные ЕЦБ</span>
+  </header>
+
+  <noscript>
+    <div class="noscript-msg">
+      Для работы поиска и отображения карточек необходим JavaScript.
+    </div>
+  </noscript>
+
+  <div class="search-container">
+    <div class="searchbar">
+      <input id="q" type="text" autocomplete="off" spellcheck="false"
+             placeholder="ID / RIAD-код, LEI, название, город, адрес или услуги PSP..."
+             title="Точный поиск: ID / RIAD-код — например AT0000000309375; LEI — 20 символов; иначе — текстовый поиск по названию, городу, адресу, индексу и описанию услуг PSP. Страна, тип PSP, режим авторизации, малый PSP, derogation, оператор ПС и наличие LEI выбираются фильтрами.">
+    </div>
+    <div class="search-hint">
+      <b>Категории — фильтрами.</b> Текстовый поиск работает по ID / RIAD-коду, LEI, названию, адресу, городу и описанию услуг PSP. Чтобы отобрать записей по стране, типу PSP, режиму авторизации, малому PSP, derogation, оператору платёжной системы или наличию LEI — используйте селекторы ниже.
+    </div>
+
+    <div class="filters">
+      <div class="filter-item">
+        <span class="filter-name">Страна</span>
+        <select id="f-country" autocomplete="off" title="Фильтр по стране резидентства платёжной организации">
+          <option value="all">Все страны</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <span class="filter-name">Тип PSP</span>
+        <select id="f-category" autocomplete="off" title="Фильтр по типу платёжной организации / PSP">
+          <option value="all">Все типы</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <span class="filter-name">Авторизация</span>
+        <select id="f-auth" autocomplete="off" title="Фильтр по режиму авторизации PSD2">
+          <option value="all">Все режимы</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <span class="filter-name">Малый PSP</span>
+        <select id="f-small" autocomplete="off" title="Фильтр по признаку малого PSP">
+          <option value="all">Малый PSP: все</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <span class="filter-name">Derogation</span>
+        <select id="f-derogation" autocomplete="off" title="Фильтр по режиму derogation">
+          <option value="all">Derogation: все</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <span class="filter-name">Оператор ПС</span>
+        <select id="f-pso" autocomplete="off" title="Фильтр по оператору платёжной системы">
+          <option value="all">Оператор ПС: все</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <span class="filter-name">LEI</span>
+        <select id="f-lei" autocomplete="off" title="Фильтр по наличию LEI">
+          <option value="all">LEI: все</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-line">
+    <div class="count" id="count">Загрузка...</div>
+    <div class="bypass-note" id="bypass-note" hidden>Точный запрос вне фильтров</div>
+    <button type="button" class="filter-reset" id="reset-all" hidden title="Очистить поиск и вернуть фильтры по умолчанию">Сбросить</button>
+  </div>
+
+  <div id="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="loading-text">
+      <span id="loading-text">Загрузка списка платёжных организаций ЕЦБ</span><span class="dots"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+    <div class="substatus">Файл ~350 КБ. Обычно несколько секунд.</div>
+  </div>
+
+  <div id="results"></div>
+
+  <button class="more" id="more" hidden>Показать ещё</button>
+
+  <footer>
+    <p class="stats" id="footstats">Список платёжных организаций ЕЦБ.</p>
+    <p class="date-line" id="footdate"></p>
+
+    <div class="links">
+      <div>
+        <div class="row-label">Источник данных (список ЕЦБ):</div>
+        <a id="source-page-link" href="https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/index.en.html" target="_blank" rel="noopener">ECB — Lists of financial institutions (PSRIs)</a>
+      </div>
+      <div>
+        <div class="row-label">Первоисточники для сверки:</div>
+        <a href="https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/index.en.html" target="_blank" rel="noopener">ECB — Payment statistics relevant institutions</a> ·
+        <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32013R1409" target="_blank" rel="noopener">Regulation (EU) No 1409/2013 (ECB/2013/43)</a> ·
+        <a id="source-file-link" href="#" target="_blank" rel="noopener" hidden>Исходный файл ЕЦБ</a> ·
+        <a href="https://github.com/prog815/ecb-psris-registry#readme" target="_blank" rel="noopener" title="Описание справочника">О справочнике</a>
+      </div>
+      <div>
+        <div class="row-label">Смежные справочники:</div>
+        <a href="https://prog815.github.io/ecb-mfi-registry/" title="Монетарные финансовые учреждения ЕС">ECB MFI</a> ·
+        <a href="https://prog815.github.io/ecb-ifs-registry/" title="Инвестиционные фонды ЕС">ECB IFs</a> ·
+        <a href="https://prog815.github.io/ecb-fvcs-registry/" title="Специализированные финансовые общества ЕС">ECB FVCs</a> ·
+        <a href="https://prog815.github.io/ecb-ics-registry/" title="Страховые компании ЕС">ECB ICs</a> ·
+        <a href="https://prog815.github.io/ecb-pfs-registry/" title="Пенсионные фонды ЕС">ECB PFs</a> ·
+        <a href="https://prog815.github.io/foreign-bank-offices-registry/" title="Представительства иностранных кредитных организаций Банка России">Иностранные банки</a> ·
+        <a href="https://prog815.github.io/brokers-registry/" title="Брокерские лицензии Банка России">Брокеры</a>
+      </div>
+      <div>
+        <div class="row-label">Экосистема проектов:</div>
+        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+      </div>
+      <div>
+        <div class="row-label">Обсуждение проекта и обратная связь:</div>
+        <a href="https://m.vk.ru/alekseyenin" target="_blank" rel="me noopener">ВКонтакте</a> ·
+        <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
+        <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
+        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a> ·
+        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X</a>
+      </div>
+    </div>
+
+    <div class="disc">
+      <p>🏛 <b>Что это за список.</b> Справочник показывает перечень платёжных организаций ЕС из официального списка ЕЦБ — Payment Statistics Relevant Institutions (PSRIs). В него входят поставщики платёжных услуг, эмитенты электронных денег, операторы платёжных систем и другие институты, обязанные сдавать платёжную статистику. Правовая база — Регламент ЕЦБ (ЕС) № 1409/2013 (ECB/2013/43) с изменениями ECB/2020/59. Запись подтверждает, что организация входит в перечень ЕЦБ, но это не реестр лицензий и не оценка надёжности организации.</p>
+
+      <p>🎛 <b>Категории — через фильтры.</b> Страна резидентства, тип PSP, режим авторизации PSD2, признак малого PSP, derogation, оператор платёжной системы и наличие LEI выбираются выпадающими списками. Текстовый поиск по этим полям как по категориям не работает, чтобы не смешивать точные коды, названия и классификационные признаки.</p>
+
+      <p>💳 <b>Тип PSP и услуги.</b> Главный тип организации показан бейджем: Credit institution, Payment institution, Electronic money institution, Central bank, Other PSP and e-money issuer. Отдельно сохраняется исходное описание услуг PSP — например, «Credit institution - provides payment initiation services and account information services». Это позволяет видеть, какие именно платёжные услуги указаны в источнике, не теряя базовый тип организации.</p>
+
+      <p>🧭 <b>Режим авторизации, derogation, малый PSP и оператор ПС.</b> Колонка PSP Licence Type в источнике ЕЦБ означает режим авторизации по PSD2: Implicit или Explicit. Это не тип PSP. Отдельно показываются признаки малого PSP, derogation и оператора платёжной системы. Часть записей может быть не поставщиком платёжных услуг, а только оператором платёжной системы — такие помечены как «Не PSP».</p>
+
+      <p>📅 <b>Обновление и контакты.</b> ЕЦБ обновляет список PSRIs раз в полгода; дата снимка берётся из метаданных и указана внизу страницы. Сайтов, телефонов и email в этом списке нет — справочник их не показывает и не выдумывает.</p>
+
+      <p>ℹ️ <b>Покрытие стран.</b> Интерфейс показывает те страны, которые реально присутствуют в текущем полугодовом снимке ЕЦБ. Если какие-то страны ЕС отсутствуют в источнике, справочник не добавляет их искусственно.</p>
+    </div>
+  </footer>
+</div>
+
+<button class="fab up" id="fabUp" title="Прокрутить страницу в начало">↑</button>
+<button class="fab down" id="fabDown" title="Прокрутить страницу в конец">↓</button>
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PAGE = 20;
+  var DATA = [];
+  var META = null;
+  var ACT_DATE = '—';
+  var activeDeepLinkCode = null;
+  var view = { list: [], shown: 0 };
+  var loadingInterval = null;
+  var debTimer = null;
+  var toastTimer = null;
+  var loadingIdx = 0;
+
+  var HUB_DATA = 'https://prog815.github.io/data/ecb_psris/';
+  var STORAGE_KEY = 'ecb_psris_filters_v1';
+  var LEI_RE = /^[0-9A-Z]{20}$/;
+
+  var ID_INDEX = new Map();
+  var LEI_INDEX = new Map();
+
+  var EU27 = [
+    'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR',
+    'HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK',
+    'SI','ES','SE'
+  ];
+
+  var CATEGORY_FULL = {
+    'Credit institution': 'Credit institution (кредитная организация / банк)',
+    'Payment institution': 'Payment institution (платёжное учреждение)',
+    'Electronic money institution': 'Electronic money institution (эмитент электронных денег)',
+    'Central bank': 'Central bank (центральный банк)',
+    'Other PSP and e-money issuer': 'Other PSP and e-money issuer (иной PSP / эмитент электронных денег)',
+    '__none': 'Не PSP (только оператор платёжной системы)',
+    '__unknown': 'Не указано'
+  };
+
+  var CATEGORY_SHORT = {
+    'Credit institution': 'CI',
+    'Payment institution': 'PI',
+    'Electronic money institution': 'EMI',
+    'Central bank': 'CB',
+    'Other PSP and e-money issuer': 'Other',
+    '__none': 'Не PSP',
+    '__unknown': 'Не укаж.'
+  };
+
+  var CATEGORY_CLASS = {
+    'Credit institution': 'ci',
+    'Payment institution': 'pi',
+    'Electronic money institution': 'emi',
+    'Central bank': 'cb',
+    'Other PSP and e-money issuer': 'other',
+    '__none': 'none',
+    '__unknown': 'other'
+  };
+
+  var AUTH_FULL = {
+    'Implicit': 'Implicit (неявная авторизация)',
+    'Explicit': 'Explicit (явная авторизация)',
+    '__none': 'Не указано'
+  };
+
+  var STATE_LABEL = {
+    yes: 'Да',
+    no: 'Нет',
+    unknown: 'Не указано'
+  };
+
+  var STATE_CLASS = {
+    yes: 'on',
+    no: 'off',
+    unknown: 'unknown'
+  };
+
+  var YES_SET = new Set(['yes','true','1','y','да']);
+  var NO_SET = new Set(['no','false','0','n','нет']);
+
+  var els = {
+    q: document.getElementById('q'),
+    count: document.getElementById('count'),
+    bypassNote: document.getElementById('bypass-note'),
+    resetAll: document.getElementById('reset-all'),
+    status: document.getElementById('status'),
+    loadingText: document.getElementById('loading-text'),
+    results: document.getElementById('results'),
+    more: document.getElementById('more'),
+    footstats: document.getElementById('footstats'),
+    footdate: document.getElementById('footdate'),
+    sourcePageLink: document.getElementById('source-page-link'),
+    sourceFileLink: document.getElementById('source-file-link'),
+    bookmark: document.getElementById('bookmark-btn'),
+    fabUp: document.getElementById('fabUp'),
+    fabDown: document.getElementById('fabDown'),
+    toast: document.getElementById('toast'),
+    fCountry: document.getElementById('f-country'),
+    fCategory: document.getElementById('f-category'),
+    fAuth: document.getElementById('f-auth'),
+    fSmall: document.getElementById('f-small'),
+    fDerogation: document.getElementById('f-derogation'),
+    fPso: document.getElementById('f-pso'),
+    fLei: document.getElementById('f-lei')
+  };
+
+  var FILTER_ELS = [
+    els.fCountry,
+    els.fCategory,
+    els.fAuth,
+    els.fSmall,
+    els.fDerogation,
+    els.fPso,
+    els.fLei
+  ];
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function normName(s){ return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function plural(n, one, few, many){
+    var m10 = n % 10, m100 = n % 100;
+    if(m10 === 1 && m100 !== 11) return one;
+    if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function textValue(v){
+    if(v == null) return '';
+    if(typeof v === 'boolean') return v ? 'true' : 'false';
+    var s = String(v).trim();
+    var low = s.toLowerCase();
+    if(low === 'nan' || low === 'none' || low === 'null' || s === '-' || s === '—' || s === 'не указано' || s === 'нет' || s === 'пусто') return '';
+    return s.replace(/\s+/g, ' ');
+  }
+
+  function formatDate(s){
+    if(!s) return '';
+    s = String(s).trim();
+    if(s.indexOf('T') !== -1) s = s.split('T')[0];
+    if(/^\d{2}\.\d{2}\.\d{4}$/.test(s)) return s;
+    var p = s.split('-');
+    if(p.length === 3 && /^\d{4}$/.test(p[0]) && /^\d{2}$/.test(p[1]) && /^\d{2}$/.test(p[2])) {
+      return p[2] + '.' + p[1] + '.' + p[0];
+    }
+    return s;
+  }
+
+  function highlight(text, tokens){
+    if(!tokens || !tokens.length || !text) return esc(text);
+    var html = esc(text);
+    for(var i=0; i<tokens.length; i++){
+      var t = tokens[i];
+      if(!t) continue;
+      var re = new RegExp('(' + escRe(esc(t)) + ')', 'gi');
+      html = html.replace(re, '<mark>$1</mark>');
+    }
+    return html;
+  }
+
+  function isLeiToken(t){
+    t = textValue(t).toUpperCase();
+    return LEI_RE.test(t);
+  }
+
+  function triState(boolVal, sourceVal){
+    var s = textValue(sourceVal).toLowerCase();
+
+    if(boolVal === true) return 'yes';
+    if(boolVal === false){
+      if(!s) return 'unknown';
+      return 'no';
+    }
+
+    if(!s) return 'unknown';
+    if(YES_SET.has(s)) return 'yes';
+    if(NO_SET.has(s)) return 'no';
+    return 'unknown';
+  }
+
+  function categoryFilterValue(r){
+    if(r.pspCategory) return r.pspCategory;
+    return r.isPsp ? '__unknown' : '__none';
+  }
+
+  function categoryLabel(r){
+    var v = categoryFilterValue(r);
+    return CATEGORY_FULL[v] || v;
+  }
+
+  function categoryShort(r){
+    var v = categoryFilterValue(r);
+    return CATEGORY_SHORT[v] || v;
+  }
+
+  function categoryClass(r){
+    var v = categoryFilterValue(r);
+    return CATEGORY_CLASS[v] || 'other';
+  }
+
+  function authFilterValue(r){
+    return r.authMode || '__none';
+  }
+
+  function authLabel(r){
+    var v = authFilterValue(r);
+    return AUTH_FULL[v] || v;
+  }
+
+  function parseQuery(q){
+    var rawTokens = String(q == null ? '' : q).trim().split(/\s+/).filter(Boolean);
+    return rawTokens.map(function(raw){
+      var t = textValue(raw);
+      var upper = t.toUpperCase();
+      if(isLeiToken(t)) return { mode: 'lei', value: upper, raw: raw };
+      if(ID_INDEX.has(upper)) return { mode: 'id', value: upper, raw: raw };
+      return { mode: 'text', value: normName(t), raw: raw };
+    });
+  }
+
+  function mapRecord(it){
+    var id = textValue(it.id || it.RIAD_CODE);
+    var lei = textValue(it.lei || it.LEI).toUpperCase();
+    var name = textValue(it.name || it.NAME);
+    var country = textValue(it.country || it.COUNTRY_OF_RESIDENCE).toUpperCase();
+    var countrySource = textValue(it.country_source || it.COUNTRY_OF_RESIDENCE);
+    var city = textValue(it.city || it.CITY);
+    var postal = textValue(it.postal_code || it.POSTAL_CODE);
+    var address = textValue(it.address || it.ADDRESS);
+    var box = textValue(it.box || it.POSTAL_BOX);
+
+    var pspCategory = textValue(it.psp_category);
+    var pspCategorySource = textValue(it.psp_category_source);
+    var pspServices = textValue(it.psp_services);
+    var authMode = textValue(it.psp_authorisation_mode);
+    var authModeSource = textValue(it.psp_authorisation_mode_source);
+
+    var psoState = triState(it.is_payment_system_operator, it.payment_system_operator_source);
+    var derogationState = triState(it.has_psp_derogation, it.psp_derogation_source);
+    var smallState = triState(it.is_small_psp, it.small_psp_source);
+
+    var isPsp = typeof it.is_psp === 'boolean'
+      ? it.is_psp
+      : (Boolean(pspCategory) && String(it.is_psp_source || '').toLowerCase() !== 'false');
+
+    var isOnlyPso = typeof it.is_only_pso === 'boolean'
+      ? it.is_only_pso
+      : (!isPsp && psoState === 'yes');
+
+    return {
+      id: id,
+      lei: lei,
+      hasLei: Boolean(lei && LEI_RE.test(lei)),
+      name: name,
+      country: country,
+      countrySource: countrySource,
+      city: city,
+      postal: postal,
+      address: address,
+      box: box,
+
+      pspCategory: pspCategory,
+      pspCategorySource: pspCategorySource,
+      pspServices: pspServices,
+      authMode: authMode,
+      authModeSource: authModeSource,
+
+      isPsp: isPsp,
+      isOnlyPso: isOnlyPso,
+      psoState: psoState,
+      derogationState: derogationState,
+      smallState: smallState,
+
+      blob: ''
+    };
+  }
+
+  function recordBlob(r){
+    var parts = [
+      r.id, r.lei, r.name,
+      r.city, r.postal, r.address, r.box,
+      r.pspServices
+    ];
+    return normName(parts.join(' '));
+  }
+
+  function countryDisplay(r){
+    if(r.country){
+      if(r.countrySource && r.countrySource.toUpperCase() !== r.country) {
+        return r.country + ' (' + r.countrySource + ')';
+      }
+      return r.country;
+    }
+    if(r.countrySource) return r.countrySource + ' (не распознано)';
+    return '—';
+  }
+
+  function cardClass(r){
+    return 'card psp-' + categoryClass(r);
+  }
+
+  function addressText(r){
+    var parts = [];
+    if(r.box) parts.push('Ящик: ' + r.box);
+    if(r.address) parts.push(r.address);
+    var place = [];
+    if(r.postal) place.push(r.postal);
+    if(r.city) place.push(r.city);
+    if(place.length) parts.push(place.join(' '));
+    return parts.filter(Boolean).join(', ');
+  }
+
+  function recordMatches(r, parsed){
+    var blob = r.blob || recordBlob(r);
+    for(var i=0; i<parsed.length; i++){
+      var p = parsed[i];
+      if(p.mode === 'lei'){
+        if(String(r.lei || '').toUpperCase() !== p.value) return false;
+      } else if(p.mode === 'id'){
+        if(String(r.id || '').toUpperCase() !== p.value) return false;
+      } else {
+        if(blob.indexOf(p.value) === -1) return false;
+      }
+    }
+    return true;
+  }
+
+  function passesFilters(r){
+    var country = els.fCountry.value;
+    if(country !== 'all'){
+      if(country === '__unknown') { if(r.country) return false; }
+      else if(String(r.country || '').toUpperCase() !== String(country).toUpperCase()) return false;
+    }
+
+    var category = els.fCategory.value;
+    if(category !== 'all'){
+      if(categoryFilterValue(r) !== category) return false;
+    }
+
+    var auth = els.fAuth.value;
+    if(auth !== 'all'){
+      if(authFilterValue(r) !== auth) return false;
+    }
+
+    var small = els.fSmall.value;
+    if(small !== 'all'){
+      if(r.smallState !== small) return false;
+    }
+
+    var derogation = els.fDerogation.value;
+    if(derogation !== 'all'){
+      if(r.derogationState !== derogation) return false;
+    }
+
+    var pso = els.fPso.value;
+    if(pso !== 'all'){
+      if(r.psoState !== pso) return false;
+    }
+
+    var lei = els.fLei.value;
+    if(lei !== 'all'){
+      if(lei === 'has') { if(!r.hasLei) return false; }
+      else if(lei === 'no') { if(r.hasLei) return false; }
+    }
+
+    return true;
+  }
+
+  function optionHTML(value, label, count){
+    return '<option value="' + esc(value) + '">' + esc(label) + ' (' + fmt(count) + ')</option>';
+  }
+
+  function increment(map, key){
+    map[key] = (map[key] || 0) + 1;
+  }
+
+  function buildCountryOptions(){
+    var counts = {};
+    var unknown = 0;
+    for(var i=0; i<DATA.length; i++){
+      var c = DATA[i].country;
+      if(c) increment(counts, c);
+      else unknown++;
+    }
+
+    var keys = Object.keys(counts).sort();
+    var html = ['<option value="all">Все страны (' + fmt(DATA.length) + ')</option>'];
+
+    for(var j=0; j<keys.length; j++){
+      var k = keys[j];
+      html.push(optionHTML(k, k, counts[k]));
+    }
+
+    if(unknown > 0){
+      html.push(optionHTML('__unknown', 'Не определено', unknown));
+    }
+
+    els.fCountry.innerHTML = html.join('');
+  }
+
+  function buildCategoryOptions(){
+    var counts = {};
+    for(var i=0; i<DATA.length; i++){
+      increment(counts, categoryFilterValue(DATA[i]));
+    }
+
+    var entries = [];
+    for(var k in counts){
+      if(!Object.prototype.hasOwnProperty.call(counts, k)) continue;
+      entries.push({ value:k, label:CATEGORY_FULL[k] || k, count:counts[k] });
+    }
+
+    function rank(v){
+      if(v === '__none') return 1;
+      if(v === '__unknown') return 2;
+      return 0;
+    }
+
+    entries.sort(function(a,b){
+      var ra = rank(a.value), rb = rank(b.value);
+      if(ra !== rb) return ra - rb;
+      if(b.count !== a.count) return b.count - a.count;
+      return a.label.localeCompare(b.label, 'ru');
+    });
+
+    var html = ['<option value="all">Все типы (' + fmt(DATA.length) + ')</option>'];
+    for(var j=0; j<entries.length; j++){
+      html.push(optionHTML(entries[j].value, entries[j].label, entries[j].count));
+    }
+
+    els.fCategory.innerHTML = html.join('');
+  }
+
+  function buildAuthOptions(){
+    var counts = {};
+    for(var i=0; i<DATA.length; i++){
+      increment(counts, authFilterValue(DATA[i]));
+    }
+
+    var entries = [];
+    for(var k in counts){
+      if(!Object.prototype.hasOwnProperty.call(counts, k)) continue;
+      entries.push({ value:k, label:AUTH_FULL[k] || k, count:counts[k] });
+    }
+
+    entries.sort(function(a,b){
+      var ra = a.value === '__none' ? 1 : 0;
+      var rb = b.value === '__none' ? 1 : 0;
+      if(ra !== rb) return ra - rb;
+      if(b.count !== a.count) return b.count - a.count;
+      return a.label.localeCompare(b.label, 'ru');
+    });
+
+    var html = ['<option value="all">Все режимы (' + fmt(DATA.length) + ')</option>'];
+    for(var j=0; j<entries.length; j++){
+      html.push(optionHTML(entries[j].value, entries[j].label, entries[j].count));
+    }
+
+    els.fAuth.innerHTML = html.join('');
+  }
+
+  function buildTriStateOptions(select, stateGetter, allLabel){
+    var counts = { yes:0, no:0, unknown:0 };
+    for(var i=0; i<DATA.length; i++){
+      var st = stateGetter(DATA[i]);
+      if(st === 'yes') counts.yes++;
+      else if(st === 'no') counts.no++;
+      else counts.unknown++;
+    }
+
+    els[select].innerHTML = [
+      '<option value="all">' + esc(allLabel) + ' (' + fmt(DATA.length) + ')</option>',
+      optionHTML('yes', 'Да', counts.yes),
+      optionHTML('no', 'Нет', counts.no),
+      optionHTML('unknown', 'Не указано', counts.unknown)
+    ].join('');
+  }
+
+  function buildLeiOptions(){
+    var has = 0, no = 0;
+    for(var i=0; i<DATA.length; i++){
+      if(DATA[i].hasLei) has++;
+      else no++;
+    }
+
+    els.fLei.innerHTML = [
+      '<option value="all">LEI: все (' + fmt(DATA.length) + ')</option>',
+      optionHTML('has', 'Есть LEI', has),
+      optionHTML('no', 'Нет LEI', no)
+    ].join('');
+  }
+
+  function getStoredFilters(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      var obj = JSON.parse(raw);
+      return {
+        country: typeof obj.country === 'string' ? obj.country : 'all',
+        category: typeof obj.category === 'string' ? obj.category : 'all',
+        auth: typeof obj.auth === 'string' ? obj.auth : 'all',
+        small: typeof obj.small === 'string' ? obj.small : 'all',
+        derogation: typeof obj.derogation === 'string' ? obj.derogation : 'all',
+        pso: typeof obj.pso === 'string' ? obj.pso : 'all',
+        lei: typeof obj.lei === 'string' ? obj.lei : 'all'
+      };
+    }catch(e){
+      return null;
+    }
+  }
+
+  function saveFilters(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        country: els.fCountry.value,
+        category: els.fCategory.value,
+        auth: els.fAuth.value,
+        small: els.fSmall.value,
+        derogation: els.fDerogation.value,
+        pso: els.fPso.value,
+        lei: els.fLei.value
+      }));
+    }catch(e){}
+  }
+
+  function forceSelect(el, value){
+    if(!el) return;
+    el.setAttribute('autocomplete', 'off');
+    el.value = value;
+    var idx = -1;
+    for(var i=0; i<el.options.length; i++){
+      if(el.options[i].value === value){
+        idx = i;
+        break;
+      }
+    }
+    if(idx >= 0){
+      el.selectedIndex = idx;
+    } else {
+      el.selectedIndex = 0;
+      el.value = el.options.length ? el.options[0].value : value;
+    }
+  }
+
+  function initFilters(){
+    var stored = getStoredFilters();
+    forceSelect(els.fCountry, stored ? stored.country : 'all');
+    forceSelect(els.fCategory, stored ? stored.category : 'all');
+    forceSelect(els.fAuth, stored ? stored.auth : 'all');
+    forceSelect(els.fSmall, stored ? stored.small : 'all');
+    forceSelect(els.fDerogation, stored ? stored.derogation : 'all');
+    forceSelect(els.fPso, stored ? stored.pso : 'all');
+    forceSelect(els.fLei, stored ? stored.lei : 'all');
+  }
+
+  function filtersAreDefault(){
+    return els.fCountry.value === 'all' &&
+           els.fCategory.value === 'all' &&
+           els.fAuth.value === 'all' &&
+           els.fSmall.value === 'all' &&
+           els.fDerogation.value === 'all' &&
+           els.fPso.value === 'all' &&
+           els.fLei.value === 'all';
+  }
+
+  function setBypass(bypass){
+    for(var i=0; i<FILTER_ELS.length; i++){
+      FILTER_ELS[i].disabled = !!bypass;
+    }
+    els.bypassNote.hidden = !bypass;
+  }
+
+  var LOADING_PHASES = [
+    'Загрузка списка платёжных организаций ЕЦБ',
+    'Распаковка данных',
+    'Подготовка карточек'
+  ];
+
+  function startLoadingTicker(){
+    stopLoadingTicker();
+    loadingInterval = setInterval(function(){
+      if(!els.loadingText || !els.loadingText.isConnected){
+        stopLoadingTicker();
+        return;
+      }
+      loadingIdx = (loadingIdx + 1) % LOADING_PHASES.length;
+      els.loadingText.textContent = LOADING_PHASES[loadingIdx];
+    }, 1500);
+  }
+  function stopLoadingTicker(){
+    if(loadingInterval){
+      clearInterval(loadingInterval);
+      loadingInterval = null;
+    }
+  }
+
+  async function loadJsonGz(url){
+    var r = await fetch(url, { cache: 'no-cache' });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    if(typeof DecompressionStream === 'undefined') throw new Error('DecompressionStream не поддерживается браузером');
+    var decompressed = r.body.pipeThrough(new DecompressionStream('gzip'));
+    var text = await new Response(decompressed).text();
+    return JSON.parse(text);
+  }
+
+  function syncCodeToUrl(code){
+    var url = new URL(window.location);
+    if(code) url.searchParams.set('code', code);
+    else url.searchParams.delete('code');
+    url.searchParams.delete('id');
+    url.searchParams.delete('lei');
+    history.replaceState(null, '', url.toString());
+  }
+  function clearCodeFromUrl(){ syncCodeToUrl(null); }
+
+  function updateResetVisibility(){
+    var hasQuery = String(els.q.value || '').length > 0;
+    var hasCode = !!activeDeepLinkCode;
+    var needsReset = hasQuery || hasCode || !filtersAreDefault();
+    els.resetAll.hidden = !needsReset;
+  }
+
+  function buildHighlightTokens(){
+    var raws = String(els.q.value || '').trim().split(/\s+/).filter(Boolean);
+    var out = [];
+    var seen = {};
+    for(var i=0; i<raws.length; i++){
+      var raw = raws[i];
+      if(!seen[raw.toLowerCase()]){
+        seen[raw.toLowerCase()] = 1;
+        out.push(raw);
+      }
+    }
+    return out;
+  }
+
+  function track(goal, gaEvent, params){
+    try { if(window.ym) window.ym(105817342, 'reachGoal', goal); } catch(e){}
+    try { if(window.gtag) window.gtag('event', gaEvent, params || {}); } catch(e){}
+  }
+
+  async function boot(){
+    try{
+      startLoadingTicker();
+
+      var raw = await loadJsonGz(HUB_DATA + 'ecb_psris.json.gz');
+      META = await loadJsonGz(HUB_DATA + 'ecb_psris_meta.json.gz');
+
+      if(!Array.isArray(raw)) throw new Error('bad data shape');
+
+      DATA = raw.map(mapRecord);
+      for(var i=0; i<DATA.length; i++){
+        DATA[i].blob = recordBlob(DATA[i]);
+        if(DATA[i].id) ID_INDEX.set(String(DATA[i].id).toUpperCase(), DATA[i]);
+        if(DATA[i].lei && LEI_RE.test(DATA[i].lei)) LEI_INDEX.set(DATA[i].lei, DATA[i]);
+      }
+
+      buildCountryOptions();
+      buildCategoryOptions();
+      buildAuthOptions();
+      buildTriStateOptions('fSmall', function(r){ return r.smallState; }, 'Малый PSP: все');
+      buildTriStateOptions('fDerogation', function(r){ return r.derogationState; }, 'Derogation: все');
+      buildTriStateOptions('fPso', function(r){ return r.psoState; }, 'Оператор ПС: все');
+      buildLeiOptions();
+      initFilters();
+
+      if(META){
+        ACT_DATE = formatDate(META.actualization_date || '—') || '—';
+        if(META.source_page_url && els.sourcePageLink){
+          els.sourcePageLink.href = META.source_page_url;
+        }
+        var fileUrl = META.source_archive_url || META.source_file_url;
+        if(fileUrl && els.sourceFileLink){
+          els.sourceFileLink.href = fileUrl;
+          els.sourceFileLink.hidden = false;
+        }
+      }
+
+      var total = DATA.length;
+      var catCounts = {};
+      var authCounts = {};
+      var withLei = 0;
+      var smallYes = 0, derogYes = 0, psoYes = 0, onlyPso = 0;
+      var countryCounts = {};
+
+      for(var k=0; k<DATA.length; k++){
+        var rec = DATA[k];
+
+        increment(catCounts, categoryFilterValue(rec));
+        increment(authCounts, authFilterValue(rec));
+
+        if(rec.hasLei) withLei++;
+        if(rec.smallState === 'yes') smallYes++;
+        if(rec.derogationState === 'yes') derogYes++;
+        if(rec.psoState === 'yes') psoYes++;
+        if(rec.isOnlyPso) onlyPso++;
+        if(rec.country) increment(countryCounts, rec.country);
+      }
+
+      var presentCountries = Object.keys(countryCounts).sort();
+      var missingEU27 = [];
+      for(var e=0; e<EU27.length; e++){
+        if(!countryCounts[EU27[e]]) missingEU27.push(EU27[e]);
+      }
+
+      function catNum(v){ return catCounts[v] || 0; }
+      function authNum(v){ return authCounts[v] || 0; }
+
+      var stats = 'В списке ' + fmt(total) + ' ' + plural(total, 'запись', 'записи', 'записей') +
+        ': Credit institution — ' + fmt(catNum('Credit institution')) +
+        ', Payment institution — ' + fmt(catNum('Payment institution')) +
+        ', EMI — ' + fmt(catNum('Electronic money institution')) +
+        ', Central bank — ' + fmt(catNum('Central bank')) +
+        ', Other — ' + fmt(catNum('Other PSP and e-money issuer'));
+
+      if(catNum('__none')){
+        stats += ', не PSP — ' + fmt(catNum('__none'));
+      }
+      if(catNum('__unknown')){
+        stats += ', тип не указан — ' + fmt(catNum('__unknown'));
+      }
+
+      stats += '; Implicit — ' + fmt(authNum('Implicit')) +
+        ', Explicit — ' + fmt(authNum('Explicit'));
+
+      if(authNum('__unknown') || authNum('__none')){
+        stats += ', режим не указан — ' + fmt(authNum('__none') + authNum('__unknown'));
+      }
+
+      stats += '; LEI есть у ' + fmt(withLei) +
+        ', малый PSP — ' + fmt(smallYes) +
+        ', derogation — ' + fmt(derogYes) +
+        ', оператор ПС — ' + fmt(psoYes) +
+        '; стран представлено — ' + fmt(presentCountries.length) +
+        '. Данные актуальны на ' + ACT_DATE + '.';
+
+      if(missingEU27.length){
+        stats += ' В текущем снимке ЕЦБ нет: ' + missingEU27.join(', ') + '.';
+      }
+
+      els.footstats.textContent = stats;
+
+      var half = META && META.snapshot_half ? ' (' + META.snapshot_half + ')' : '';
+      var period = META && META.snapshot_period_label ? ' / ' + META.snapshot_period_label : '';
+      els.footdate.textContent = 'Снимок ЕЦБ: ' + ACT_DATE + half + period + '. Обновление полугодовое через централизованное хранилище хаба.';
+
+      stopLoadingTicker();
+      els.status.style.display = 'none';
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var codeParam = urlParams.get('code') || urlParams.get('id');
+      var leiParam = urlParams.get('lei');
+      var qParam = urlParams.get('q');
+
+      if(codeParam){
+        if(ID_INDEX.has(String(codeParam).toUpperCase())){
+          activeDeepLinkCode = codeParam;
+        } else {
+          els.q.value = codeParam;
+        }
+      } else if(leiParam){
+        var leiUpper = String(leiParam).toUpperCase();
+        if(LEI_INDEX.has(leiUpper)){
+          activeDeepLinkCode = LEI_INDEX.get(leiUpper).id;
+        } else {
+          els.q.value = leiParam;
+        }
+      } else if(qParam){
+        els.q.value = qParam;
+      }
+
+      runSearch();
+
+      document.documentElement.dataset.frontReady = '1';
+      window.__ecbPsrisReady = true;
+      window.__ecbPsrisRegistry = { data: DATA, meta: META, date: ACT_DATE };
+    }catch(err){
+      console.error(err);
+      stopLoadingTicker();
+      els.status.innerHTML = '<div class="err">Ошибка загрузки: ' + esc(err.message) + '</div>' +
+        '<div style="margin-top:12px"><button class="action-btn" onclick="location.reload()">Повторить</button></div>';
+    }
+  }
+
+  function runSearch(){
+    var queryValue = String(els.q.value || '').trim();
+    var parsed = parseQuery(queryValue);
+
+    var bypass = !!activeDeepLinkCode || (
+      parsed.length === 1 &&
+      (parsed[0].mode === 'lei' || parsed[0].mode === 'id')
+    );
+    setBypass(bypass);
+
+    var list;
+    if(activeDeepLinkCode){
+      list = DATA.filter(function(r){
+        return String(r.id || '').toUpperCase() === String(activeDeepLinkCode).toUpperCase();
+      });
+    } else {
+      list = DATA.filter(function(r){
+        return (bypass || passesFilters(r)) && recordMatches(r, parsed);
+      });
+    }
+
+    view.list = list;
+    view.shown = 0;
+    els.results.innerHTML = '';
+    renderCount();
+    renderMore();
+    appendPage();
+    updateResetVisibility();
+  }
+
+  function renderCount(){
+    var total = view.list.length;
+    var shown = Math.min(view.shown, total);
+    var prefix = 'Найдено';
+    if(activeDeepLinkCode) prefix = 'Прямая ссылка';
+    else if(!els.bypassNote.hidden) prefix = 'Точный запрос';
+    els.count.innerHTML = esc(prefix) + ': <b>' + fmt(total) + '</b> · Показано: <b>' + fmt(shown) + '</b>';
+  }
+
+  function renderMore(){
+    var total = view.list.length;
+    var shown = Math.min(view.shown, total);
+    if(shown >= total || total === 0){
+      els.more.hidden = true;
+    } else {
+      els.more.hidden = false;
+      var left = total - shown;
+      els.more.textContent = 'Показать ещё +' + Math.min(PAGE, left) + ' (показано ' + fmt(shown) + ' из ' + fmt(total) + ')';
+    }
+  }
+
+  function noResultHTML(){
+    var parsed = parseQuery(els.q.value);
+    var msg;
+
+    if(activeDeepLinkCode){
+      msg = 'Организация с ID ' + esc(activeDeepLinkCode) + ' не найдена в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
+    } else if(parsed.length === 1 && parsed[0].mode === 'lei'){
+      msg = 'LEI ' + esc(parsed[0].value) + ' не найден в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
+    } else if(parsed.length === 1 && parsed[0].mode === 'id'){
+      msg = 'ID ' + esc(parsed[0].value) + ' не найден в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
+    } else {
+      msg = 'Организация не найдена в списке ЕЦБ на ' + esc(ACT_DATE) + '.';
+    }
+
+    msg += '<br>Возможно, организация не входит в этот перечень, указан другой ID / RIAD-код или LEI, или нужная запись скрыта текущими фильтрами.';
+    msg += '<br>Страна, тип PSP, режим авторизации, малый PSP, derogation, оператор ПС и наличие LEI не ищутся текстом как категории.';
+    return '<div class="noresult">' + msg + '</div>';
+  }
+
+  function appendPage(){
+    var total = view.list.length;
+    if(total === 0){
+      els.results.innerHTML = noResultHTML();
+      renderCount();
+      renderMore();
+      return;
+    }
+
+    var end = Math.min(view.shown + PAGE, total);
+    var html = [];
+    var queryTokens = buildHighlightTokens();
+
+    for(var i=view.shown; i<end; i++){
+      var r = view.list[i];
+      html.push(cardHTML(r, queryTokens));
+    }
+
+    els.results.insertAdjacentHTML('beforeend', html.join(''));
+    bindShareButtons();
+
+    view.shown = end;
+    renderCount();
+    renderMore();
+  }
+
+  function bindShareButtons(){
+    if(!window.customElements || !customElements.get('klassik-share')){
+      return;
+    }
+
+    var slots = els.results.querySelectorAll('.share-slot:not([data-share-bound])');
+
+    for(var j=0; j<slots.length; j++){
+      var slot = slots[j];
+      var fallback = null;
+
+      for(var c=0; c<slot.children.length; c++){
+        var child = slot.children[c];
+        if(child && child.classList && child.classList.contains('btn-share-fallback')){
+          fallback = child;
+          break;
+        }
+      }
+
+      if(!fallback){
+        slot.setAttribute('data-share-bound', '1');
+        continue;
+      }
+
+      var shareText = slot.getAttribute('data-share-text') || '';
+      var dataId = slot.getAttribute('data-id') || '';
+
+      try{
+        var el = document.createElement('klassik-share');
+        el.setAttribute('catalog', 'ecb-psris-registry');
+        el.setAttribute('title', 'Платёжные организации ЕС');
+        el.setAttribute('text', shareText);
+        el.setAttribute('url', '');
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'action-btn btn-share-fallback';
+        btn.title = 'Поделиться этой записью';
+        btn.setAttribute('aria-label', 'Поделиться записью');
+        btn.setAttribute('data-id', dataId);
+        btn.textContent = '📤 Поделиться';
+
+        el.appendChild(btn);
+        slot.replaceChild(el, fallback);
+        slot.setAttribute('data-share-bound', '1');
+      }catch(e){
+        console.warn('share bind error', e);
+        slot.setAttribute('data-share-bound', '1');
+      }
+    }
+  }
+
+  if(window.customElements){
+    customElements.whenDefined('klassik-share').then(bindShareButtons);
+  }
+
+  function detailRow(lbl, val, title, queryTokens, opts){
+    if(!val && val !== 0) return '';
+    opts = opts || {};
+    var valHtml;
+    if(opts.plain){
+      valHtml = esc(String(val));
+    } else {
+      valHtml = (typeof val === 'number') ? esc(String(val)) : highlight(val, queryTokens);
+    }
+    if(opts.copy){
+      valHtml = '<span class="copyable" data-copy="' + esc(opts.copy) + '" data-kind="' + esc(opts.kind || '') + '" title="Нажмите, чтобы скопировать">' + valHtml + '</span>';
+    }
+    var cls = opts.full ? 'full' : '';
+    return '<div class="' + cls + '" title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + valHtml + '</span></div>';
+  }
+
+  function servicesBlockHTML(r, tokens){
+    if(!r.pspServices) return '';
+
+    return '<div class="services-block" title="Описание услуг PSP из списка ЕЦБ">' +
+      '<span class="services-title">💳 Услуги PSP в источнике</span>' +
+      '<div>' + highlight(r.pspServices, tokens) + '</div>' +
+    '</div>';
+  }
+
+  function flagChip(label, state, title){
+    return '<span class="flag-badge ' + STATE_CLASS[state] + '" title="' + esc(title) + '">' + esc(label) + ': ' + esc(STATE_LABEL[state]) + '</span>';
+  }
+
+  function cardHTML(r, queryTokens){
+    var isHighlight = String(r.id || '').toUpperCase() === String(activeDeepLinkCode || '').toUpperCase();
+    var cardCls = cardClass(r);
+    if(isHighlight) cardCls += ' highlight';
+
+    var shareUrl = window.location.origin + window.location.pathname + '?code=' + encodeURIComponent(r.id);
+    var shareLines = [
+      r.name,
+      'ID / RIAD: ' + r.id,
+      shareUrl
+    ];
+    if(r.lei) shareLines.push('LEI: ' + r.lei);
+    shareLines.push('Страна: ' + countryDisplay(r));
+    shareLines.push('Тип PSP: ' + categoryLabel(r));
+    if(r.pspServices) shareLines.push('Услуги PSP: ' + r.pspServices);
+    shareLines.push('Авторизация: ' + authLabel(r));
+    shareLines.push('Малый PSP: ' + STATE_LABEL[r.smallState]);
+    shareLines.push('Derogation: ' + STATE_LABEL[r.derogationState]);
+    shareLines.push('Оператор ПС: ' + STATE_LABEL[r.psoState]);
+    var addr = addressText(r);
+    if(addr) shareLines.push('Адрес: ' + addr);
+    shareLines.push('Источник: ECB PSRIs List, данные на ' + ACT_DATE);
+    var shareText = shareLines.join('\n');
+
+    var details = [];
+    details.push(detailRow('ID / RIAD:', r.id, 'Идентификатор организации в списке ЕЦБ', queryTokens, { copy: r.id, kind: 'id' }));
+    if(r.lei){
+      details.push(detailRow('LEI:', r.lei, 'Код идентификации юридического лица — Legal Entity Identifier', queryTokens, { copy: r.lei, kind: 'lei' }));
+    }
+    details.push(detailRow('Страна:', countryDisplay(r), 'Страна резидентства организации из списка ЕЦБ', queryTokens, { copy: r.country || r.countrySource || '', kind: 'country', plain: true }));
+    if(r.city){
+      details.push(detailRow('Город:', r.city, 'Город из списка ЕЦБ', queryTokens));
+    }
+    if(r.postal){
+      details.push(detailRow('Индекс:', r.postal, 'Почтовый индекс', queryTokens));
+    }
+    addr = addressText(r);
+    if(addr){
+      details.push(detailRow('Адрес:', addr, 'Адресные поля из списка ЕЦБ', queryTokens, { full: true }));
+    }
+
+    details.push(detailRow('Тип PSP:', categoryLabel(r), 'Главный тип платёжной организации / PSP', queryTokens, { plain: true }));
+    if(r.pspCategorySource && r.pspCategorySource !== categoryLabel(r)){
+      details.push(detailRow('В источнике:', r.pspCategorySource, 'Как записано в колонке Payment Service Provider', queryTokens, { full: true, plain: true }));
+    }
+
+    details.push(detailRow('Авторизация:', authLabel(r), 'Режим авторизации PSD2 из колонки PSP Licence Type', queryTokens, { plain: true }));
+    if(r.authModeSource && r.authModeSource !== authLabel(r)){
+      details.push(detailRow('В источнике:', r.authModeSource, 'Как записано в колонке PSP Licence Type', queryTokens, { full: true, plain: true }));
+    }
+
+    details.push(detailRow('Малый PSP:', STATE_LABEL[r.smallState], 'Признак малого PSP из списка ЕЦБ', queryTokens, { plain: true }));
+    details.push(detailRow('Derogation:', STATE_LABEL[r.derogationState], 'Режим derogation из списка ЕЦБ', queryTokens, { plain: true }));
+    details.push(detailRow('Оператор ПС:', STATE_LABEL[r.psoState], 'Оператор платёжной системы из списка ЕЦБ', queryTokens, { plain: true }));
+
+    var row1 = '<div class="row1">' +
+      '<span class="id-badge" data-copy="' + esc(r.id) + '" data-kind="id" title="ID / RIAD-код организации. Нажмите, чтобы скопировать.">ID ' + highlight(r.id, queryTokens) + '</span>';
+
+    if(r.lei){
+      row1 += '<span class="lei-badge" data-copy="' + esc(r.lei) + '" data-kind="lei" title="LEI организации. Нажмите, чтобы скопировать.">LEI ' + highlight(r.lei, queryTokens) + '</span>';
+    }
+
+    var cCls = categoryClass(r);
+    row1 += '<span class="psp-badge ' + cCls + '" title="' + esc(categoryLabel(r)) + '">' + esc(categoryShort(r)) + '</span>';
+
+    row1 += '<span class="country-badge" title="Страна резидентства платёжной организации">🌍 ' + esc(countryDisplay(r)) + '</span>' +
+      '<span class="type-badge" title="Платёжная организация / PSRI ЕЦБ">🏛 PSRI</span>';
+
+    if(r.isOnlyPso){
+      row1 += '<span class="flag-badge unknown" title="Организация не PSP, только оператор платёжной системы">Только оператор ПС</span>';
+    } else {
+      if(r.smallState === 'yes') row1 += flagChip('Малый', r.smallState, 'Малый PSP');
+      if(r.derogationState === 'yes') row1 += flagChip('Derogation', r.derogationState, 'Режим derogation');
+      if(r.psoState === 'yes') row1 += flagChip('Оператор ПС', r.psoState, 'Оператор платёжной системы');
+    }
+
+    row1 += '</div>';
+
+    return '<article class="' + cardCls + '">' +
+      row1 +
+      '<div class="name" title="Наименование платёжной организации">' + highlight(r.name, queryTokens) + '</div>' +
+      servicesBlockHTML(r, queryTokens) +
+      '<div class="details-grid">' + details.filter(Boolean).join('') + '</div>' +
+      '<div class="actions">' +
+        '<div class="share-slot" data-id="' + esc(r.id) + '" data-share-text="' + esc(shareText) + '" title="Поделиться карточкой">' +
+          '<button type="button" class="action-btn btn-share-fallback" data-id="' + esc(r.id) + '" title="Поделиться этой записью" aria-label="Поделиться записью">📤 Поделиться</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{
+        document.execCommand('copy');
+        resolve();
+      }catch(e){
+        reject(e);
+      }finally{
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  function showToast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.classList.remove('show'); }, 2400);
+  }
+
+  function handleCopy(val, kind){
+    copyText(val).then(function(){
+      showToast('Скопировано: ' + val);
+      track('ecb_psris_copy_id', 'copy_id', { id: val, registry: 'ecb_psris', kind: kind || '' });
+    }).catch(function(){
+      showToast('Не удалось скопировать');
+    });
+  }
+
+  els.bookmark.addEventListener('click', function(ev){
+    ev.preventDefault();
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    var shortcut = isMac ? '⌘ + D' : 'Ctrl + D';
+    showToast('Добавьте в закладки: ' + shortcut);
+    track('ecb_psris_bookmark', 'bookmark', { registry: 'ecb_psris' });
+  });
+
+  els.q.addEventListener('input', function(){
+    var hasQuery = String(els.q.value || '').trim().length > 0;
+    if(hasQuery){
+      activeDeepLinkCode = null;
+      clearCodeFromUrl();
+    }
+    clearTimeout(debTimer);
+    debTimer = setTimeout(runSearch, 180);
+  });
+
+  els.q.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter'){
+      clearTimeout(debTimer);
+      runSearch();
+    }
+    if(ev.key === 'Escape'){
+      els.q.value = '';
+      activeDeepLinkCode = null;
+      clearCodeFromUrl();
+      runSearch();
+    }
+  });
+
+  function resetAllAction(){
+    els.q.value = '';
+    activeDeepLinkCode = null;
+    clearCodeFromUrl();
+
+    forceSelect(els.fCountry, 'all');
+    forceSelect(els.fCategory, 'all');
+    forceSelect(els.fAuth, 'all');
+    forceSelect(els.fSmall, 'all');
+    forceSelect(els.fDerogation, 'all');
+    forceSelect(els.fPso, 'all');
+    forceSelect(els.fLei, 'all');
+    saveFilters();
+
+    track('ecb_psris_reset_all', 'reset_all', { registry: 'ecb_psris' });
+    runSearch();
+    els.q.focus();
+  }
+
+  els.resetAll.addEventListener('click', resetAllAction);
+  els.more.addEventListener('click', appendPage);
+
+  function onFilterChange(){
+    saveFilters();
+    track('ecb_psris_filter_change', 'filter_change', {
+      registry: 'ecb_psris',
+      country: els.fCountry.value,
+      category: els.fCategory.value,
+      auth: els.fAuth.value,
+      small: els.fSmall.value,
+      derogation: els.fDerogation.value,
+      pso: els.fPso.value,
+      lei: els.fLei.value
+    });
+    runSearch();
+  }
+
+  els.fCountry.addEventListener('change', onFilterChange);
+  els.fCategory.addEventListener('change', onFilterChange);
+  els.fAuth.addEventListener('change', onFilterChange);
+  els.fSmall.addEventListener('change', onFilterChange);
+  els.fDerogation.addEventListener('change', onFilterChange);
+  els.fPso.addEventListener('change', onFilterChange);
+  els.fLei.addEventListener('change', onFilterChange);
+
+  els.results.addEventListener('click', function(ev){
+    var idBadge = ev.target.closest('.id-badge');
+    if(idBadge){
+      handleCopy(idBadge.getAttribute('data-copy'), idBadge.getAttribute('data-kind') || 'id');
+      return;
+    }
+
+    var leiBadge = ev.target.closest('.lei-badge');
+    if(leiBadge){
+      handleCopy(leiBadge.getAttribute('data-copy'), leiBadge.getAttribute('data-kind') || 'lei');
+      return;
+    }
+
+    var copyable = ev.target.closest('.copyable');
+    if(copyable){
+      handleCopy(copyable.getAttribute('data-copy'), copyable.getAttribute('data-kind') || '');
+      return;
+    }
+
+    var shareBtn = ev.target.closest('.btn-share-fallback');
+    if(shareBtn){
+      var ownerSlot = shareBtn.closest('.share-slot');
+      if(shareBtn.closest('klassik-share') ||
+         (ownerSlot && ownerSlot.getAttribute('data-share-bound') === '1')){
+        return;
+      }
+
+      var slot = shareBtn.closest('.share-slot');
+      var text = slot ? slot.getAttribute('data-share-text') : '';
+      var id = slot ? slot.getAttribute('data-id') : (shareBtn.getAttribute('data-id') || '');
+      var url = window.location.origin + window.location.pathname + '?code=' + encodeURIComponent(id);
+      if(navigator.share){
+        navigator.share({
+          title: 'Платёжные организации ЕС',
+          text: text,
+          url: url
+        }).catch(function(){});
+      }else{
+        copyText(url + '\n' + text).then(function(){
+          showToast('Ссылка и текст скопированы');
+        }).catch(function(){
+          showToast('Не удалось скопировать');
+        });
+      }
+      return;
+    }
+  });
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    els.fabUp.classList.toggle('show', y > 300);
+    els.fabDown.classList.toggle('show', y > 300 && y < max - 40);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  els.fabUp.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  els.fabDown.addEventListener('click', function(){ window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); });
+
+  window.addEventListener('popstate', function(){
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get('code') || params.get('id');
+    var lei = params.get('lei');
+    var q = params.get('q');
+
+    if(code){
+      if(ID_INDEX.has(String(code).toUpperCase())){
+        activeDeepLinkCode = code;
+        els.q.value = '';
+      }else{
+        activeDeepLinkCode = null;
+        els.q.value = code || q || '';
+      }
+    }else if(lei){
+      var leiUpper = String(lei).toUpperCase();
+      if(LEI_INDEX.has(leiUpper)){
+        activeDeepLinkCode = LEI_INDEX.get(leiUpper).id;
+        els.q.value = '';
+      }else{
+        activeDeepLinkCode = null;
+        els.q.value = lei || q || '';
+      }
+    }else{
+      activeDeepLinkCode = null;
+      els.q.value = q || '';
+    }
+
+    runSearch();
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
